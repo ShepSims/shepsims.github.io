@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/sculta/" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f3ed" />
+    <title>Sculta Studio · Shep Sims</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">S</span> Sculta <i>Studio</i>
+      </div>
+      <button id="connect">Connect AI</button>
+    </header>
+    <main>
+      <section class="model">
+        <div class="title">
+          <h1 id="name">Mounting plate</h1>
+          <button id="export">Export</button>
+        </div>
+        <div class="stage">
+          <canvas
+            aria-label="Interactive model preview. Drag to orbit. Use the view buttons for fixed angles."
+          ></canvas>
+          <div class="views" aria-label="Camera views">
+            <button data-view="iso" aria-pressed="true">Iso</button
+            ><button data-view="top" aria-pressed="false">Top</button
+            ><button data-view="front" aria-pressed="false">Front</button>
+          </div>
+        </div>
+        <div class="readout">
+          <span id="dims">Loading geometry…</span><span id="health"></span>
+        </div>
+      </section>
+      <section class="chat">
+        <div class="chathead">
+          <h2>Model chat</h2>
+          <button id="source">Source</button>
+        </div>
+        <div id="history" role="log" aria-live="polite"></div>
+        <div class="chips">
+          <button>Make it 6 mm thick</button><button>Add 4 holes</button
+          ><button>Undo</button>
+        </div>
+        <form id="composer">
+          <textarea
+            id="prompt"
+            aria-label="Model request"
+            rows="1"
+            maxlength="6000"
+            placeholder="Describe a part or an edit…"
+          ></textarea
+          ><button id="send" aria-label="Send request">↑</button>
+        </form>
+        <span id="status" role="status"></span>
+      </section>
+    </main>
+    <dialog id="sheet">
+      <div class="chathead">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <script type="module" src="./studio.mjs"></script>
+  </body>
+</html>
